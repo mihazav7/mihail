@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/hhrecruitment/db" VERSION="20260817" COMMENT="local_hhrecruitment tables">
+  <TABLES>
+    <TABLE NAME="local_hhrecruitment_cand" COMMENT="Candidates tracked through the recruitment-to-adaptation pipeline">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="hh_negotiation_id" TYPE="char" LENGTH="64" NOTNULL="true" SEQUENCE="false" COMMENT="hh.ru negotiation (response) id"/>
+        <FIELD NAME="hh_resume_id" TYPE="char" LENGTH="64" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="vacancy_id" TYPE="char" LENGTH="64" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="moodle_userid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="fullname" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="email" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="phone" TYPE="char" LENGTH="64" NOTNULL="false" SEQUENCE="false"/>
+        <FIELD NAME="stage" TYPE="char" LENGTH="32" NOTNULL="true" DEFAULT="sourced" SEQUENCE="false"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="moodle_userid_fk" TYPE="foreign" FIELDS="moodle_userid" REFTABLE="user" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="hh_negotiation_id" UNIQUE="true" FIELDS="hh_negotiation_id"/>
+        <INDEX NAME="vacancy_id" UNIQUE="false" FIELDS="vacancy_id"/>
+        <INDEX NAME="stage" UNIQUE="false" FIELDS="stage"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>
